@@ -1,0 +1,201 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: 'pat';
+  src: url('./assets/Blackcraft.ttf') format('truetype'),
+       url('../assets/Blackcraft.ttf') format('truetype');
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  overflow: hidden; /* Prevent scrolling */
+  height: 100%;
+}
+
+
+.pulapat {
+  font-family: 'pat';
+}
+
+body {
+    background-color: #050505;
+}
+
+.transition-opacity {
+    transition: opacity 1s ease-in-out;
+  }
+  
+  .opacity-0 {
+    opacity: 0;
+  }
+  
+  .opacity-100 {
+    opacity: 1;
+  }
+
+
+.blur-md {
+    filter: blur(10px);
+  }
+  
+.pula {
+    text-shadow: 0 0 0.40em #000098;
+    background-image: url('./assets/blue.gif');
+}
+
+@keyframes colorChange {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.animate-colorChange {
+  background-size: 200% 200%;
+  animation: colorChange 5s ease infinite;
+}
+
+.center {
+  margin: 0 auto;
+  text-align: center;
+  margin-top: 80px;
+}
+
+.bio-text {
+  font-size: 16px;
+  animation: up 2s;
+  font-weight: 500;
+  color: #f1f1f1bd;
+  margin-bottom: 15px;
+  text-shadow: 0px 0px 2px #000000, 0px 0px 3px #000000, 0px 0px 7px #000000, 0px 0px 5px #000000, 0px 0px 8px #000000, 0px 0px 8px #000000;
+
+}
+
+.username {
+  animation: up 2s;
+  font-size: 24px;
+  margin-top: 15px;
+  margin-bottom: 15px;
+  font-weight: 700;
+  font-family: "Poppins", sans-serif;
+  color: #ff0000;
+  font-weight: bold;
+  text-shadow: 0 0 0.40em rgba(255, 32, 2, 0.8);
+  background-image: url('https://cdn.doxbin.net/red.gif');
+  background-size: cover;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+
+.username1 {
+  animation: up 2s;
+  font-size: 24px;
+  margin-top: 15px;
+  margin-bottom: 15px;
+  font-weight: 700;
+  font-family: "Poppins", sans-serif;
+  color: #fdfdfd;
+  font-weight: bold;
+  text-shadow: 0 0 0.40em #FFFFFF;
+  background-image: url('https://i.ibb.co/D8vWbSn/sparkle.gif');
+  background-size: cover;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.social-icons {
+  font-size: 28px;
+  transition: 0.2s ease-in-out;
+  padding: 0 2px;
+  color: #fcfcfc;
+  text-shadow: 0 0 0.40em rgba(0, 0, 0, 0.8);
+  display: inline-block;
+  margin: 0 5px;
+}
+
+.social-icons-container {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.pfp-container {
+  position: relative;
+  width: 110px;
+  height: 110px;
+  margin: 0 auto; /* Center the container */
+}
+
+.pfp-image {
+  animation: down 2s;
+  border-radius: 100%;
+  object-fit: cover;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.overlay-image {
+  position: absolute;
+  top: -25%; /* Adjust vertical alignment */
+  left: -5%; /* Adjust horizontal alignment */
+  width: 140%; /* Scale overlay larger */
+  height: 140%; /* Scale overlay larger */
+  pointer-events: none; /* Prevent interaction with the overlay */
+}
+
+.overlay-image1 {
+  position: absolute;
+  top: -6%; /* Adjust vertical alignment */
+  left: -2%; /* Adjust horizontal alignment */
+  width: 114%; /* Scale overlay larger */
+  height: 114%; /* Scale overlay larger */
+  pointer-events: none; /* Prevent interaction with the overlay */
+}
+
+.container {
+  width: 600px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.blurcacat {
+  background: rgba(35, 37, 36, 0.1);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  -moz-backdrop-filter: blur(8px);
+  -ms-backdrop-filter: blur(8px);
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  margin: auto;
+  padding: 30px 0;
+  border-radius: 15px;
+  -webkit-animation: fadein 2s;
+  -moz-animation: fadein 2s;
+  -ms-animation: fadein 2s;
+  -o-animation: fadein 2s;
+  animation: fadein 2s;
+  -webkit-box-shadow: 0 0 50px -5px rgba(0, 0, 0, 0.75);
+  -moz-box-shadow: 0 0 50px -5px rgba(0, 0, 0, 0.75);
+  box-shadow: 0 0 50px -5px rgba(0, 0, 0, 0.75);
+}
