@@ -4,8 +4,8 @@
 
 @font-face {
   font-family: 'pat';
-  src: url('./assets/Blackcraft.ttf') format('truetype'),
-       url('../assets/Blackcraft.ttf') format('truetype');
+  src: url('./assets/fonts/Blackcraft.ttf') format('truetype'),
+       url('../assets/fonts/Blackcraft.ttf') format('truetype');
 }
 
 html, body {
@@ -43,7 +43,7 @@ body {
   
 .pula {
     text-shadow: 0 0 0.40em #000098;
-    background-image: url('./assets/blue.gif');
+    background-image: url('./assets/gifs/blue.gif');
 }
 
 @keyframes colorChange {

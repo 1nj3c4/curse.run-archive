@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import musicVideo from "../assets/x.mp4";
+import musicVideo from "../assets/videos/x.mp4";
 import "../index.css"; // Import the CSS for animation
 import Typewriter from "typewriter-effect";
 

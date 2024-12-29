@@ -1,11 +1,13 @@
 import React, { useState, useEffect } from "react";
-import injectAvatar from "../assets/inject.jpg";
+import injectAvatar from "../assets/photos/inject.jpg";
 import "../index.css";
 import Typewriter from "typewriter-effect";
 import { FaTelegram } from "react-icons/fa";
-import heartOverlayImage from "../assets/in-love.gif";
-import backgroundMusic from "../assets/song.mp3"; // Your audio file here
+import heartOverlayImage from "../assets/gifs/in-love.gif";
+import backgroundVideo from "../assets/videos/Inject1.mp4"; // Replace with your video file
 import { TfiEmail } from "react-icons/tfi";
+import { FaSpotify } from "react-icons/fa";
+import { LuInstagram } from "react-icons/lu";
 import { GiCrown } from "react-icons/gi";
 import { trailingCursor } from 'cursor-effects';
 
@@ -16,7 +18,6 @@ const Inject = () => {
   const [visible, setVisible] = useState(true);
   const [ipAddress, setIpAddress] = useState("");
   const [titleIndex, setTitleIndex] = useState(0);
-  const audioRef = React.useRef(null);
 
   useEffect(() => {
     const fetchIP = async () => {
@@ -51,10 +52,8 @@ const Inject = () => {
       "doxing.wtf",
       "" + ipAddress,
       "curse.run",
-      "those who know 💀💀"
+      "comkid.sbs"
     ];
-
-
 
     const interval = setInterval(() => {
       setTitleIndex((prevIndex) => (prevIndex + 1) % titles.length);
@@ -62,20 +61,16 @@ const Inject = () => {
 
     document.title = titles[titleIndex];
 
-    
-
     return () => clearInterval(interval);
   }, [titleIndex, ipAddress]);
 
   const handleTextClick = () => {
     setFadeIn(false);
-    audioRef.current.play();
     setTimeout(() => setVisible(false), 1000);
   };
 
   return (
     <div className="h-screen w-screen bg-black flex items-center justify-center">
-      <audio ref={audioRef} src={backgroundMusic} loop volume="0.05"></audio>
       {visible ? (
         <div
           className={`flex items-center justify-center ${
@@ -92,23 +87,32 @@ const Inject = () => {
           </div>
         </div>
       ) : (
-        <div className="center">
-          <div className="container blurcacat">
-            <div className="pfp-container">
-              <img
-                className="pfp-image"
-                src={injectAvatar}
-                alt="pfp"
-                draggable="false"
-              />
-              <img
-                className="overlay-image"
-                src={heartOverlayImage}
-                alt="hearts"
-                draggable="false"
-              />
-            </div>
-            <div className="username">
+        <>
+          <div className="relative h-screen w-screen">
+            <video
+              className="absolute w-full h-full object-cover top-0 left-0 blur-md"
+              src={backgroundVideo}
+              autoPlay
+              loop
+            ></video>
+          </div>
+          <div className="center">
+            <div className="container blurcacat">
+              <div className="pfp-container">
+                <img
+                  className="pfp-image"
+                  src={injectAvatar}
+                  alt="pfp"
+                  draggable="false"
+                />
+                <img
+                  className="overlay-image1"
+                  src={heartOverlayImage}
+                  alt="hearts"
+                  draggable="false"
+                />
+              </div>
+              <div className="username">
                 <Typewriter
                   onInit={(typewriter) => {
                     typewriter
@@ -125,28 +129,40 @@ const Inject = () => {
                 />
                 <GiCrown />
             </div>
-            <p className="bio-text">hate when people like other people</p>
-          
-            <div class="social-icons-container">
-              <a class="social-icons"
-                 target="_blank"
-                 href="https://t.me/retailfraud"
-                 rel="noopener noreferrer">
+              <p className="bio-text">i love you | {ipAddress}</p>
+
+              <div className="social-icons-container">
+                <a
+                  className="social-icons"
+                  target="_blank"
+                  href="https://t.me/retailfraud"
+                  rel="noopener noreferrer"
+                >
                   <FaTelegram />
-                 </a>
-              <a class="social-icons"
-                 href="#"
-                 onClick={(e) => {
-                   e.preventDefault();
-                   navigator.clipboard.writeText("inject@doxing.wtf");
-                   alert("copied to your clipboard")
-                 }} 
-                  >
-                    <TfiEmail />
-                  </a>
+                </a>
+                <a
+                  className="social-icons"
+                  href="#"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    navigator.clipboard.writeText("inject@doxing.wtf");
+                    alert("Copied to your clipboard");
+                  }}
+                >
+                  <TfiEmail />
+                </a>
+                <a
+                  className="social-icons"
+                  target="_blank"
+                  href="https://www.instagram.com/zeuluca/"
+                  rel="noopener noreferrer"
+                >
+                  <LuInstagram />
+                </a>
+              </div>
             </div>
           </div>
-        </div>
+        </>
       )}
     </div>
   );

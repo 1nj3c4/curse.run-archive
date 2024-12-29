@@ -1,10 +1,10 @@
 import React, { useState, useEffect } from "react";
-import injectAvatar from "../assets/pat.png";
+import injectAvatar from "../assets/photos/pat.png";
 import "../index.css";
 import Typewriter from "typewriter-effect";
 import { FaTelegram } from "react-icons/fa";
-import heartOverlayImage from "../assets/angry.gif";
-import backgroundVideo from "../assets/pat.mp4"; // Replace with your video file
+import heartOverlayImage from "../assets/gifs/angry.gif";
+import backgroundVideo from "../assets/videos/pat.mp4"; // Replace with your video file
 import { TfiEmail } from "react-icons/tfi";
 import { FaSpotify } from "react-icons/fa";
 import { LuInstagram } from "react-icons/lu";
@@ -43,6 +43,7 @@ const Pat = () => {
       "doxing.wtf",
       "" + ipAddress,
       "curse.run",
+      "comkid.sbs"
     ];
 
     const interval = setInterval(() => {

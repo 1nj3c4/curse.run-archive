@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import musicVideo from '../assets/video.mp4';
+import musicVideo from '../assets/videos/video.mp4';
 import "../index.css"; // Import the CSS for animation
 import Typewriter from "typewriter-effect";
 
@@ -72,7 +72,7 @@ const Home = () => {
             />
             </div>
             <div className="text-[#030373] text-3xl pula"><a href="/inject"><strong>inject</strong></a></div>
-            <div className="text-[#030373] text-3xl pula opacity-50 cursor-not-allowed"><strong>riasco</strong></div>
+            <div className="text-[#030373] text-3xl pula"><a href="/riasco"><strong>riasco</strong></a></div>
             <div className="text-[#030373] text-3xl pula"><a href="/pat"><strong>pat</strong></a></div>
           </div>
         </div>
