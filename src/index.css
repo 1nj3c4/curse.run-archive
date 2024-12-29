@@ -116,6 +116,24 @@ body {
   gap: 8px;
 }
 
+.username2 {
+  animation: up 2s;
+  font-size: 24px;
+  margin-top: 15px;
+  margin-bottom: 15px;
+  font-weight: 700;
+  font-family: "Poppins", sans-serif;
+  color: #09f501;
+  font-weight: bold;
+  text-shadow: 0 0 0.40em #23d300;
+  background-image: url('./assets/gifs/green.gif');
+  background-size: cover;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
 .social-icons {
   font-size: 28px;
   transition: 0.2s ease-in-out;

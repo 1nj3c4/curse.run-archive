@@ -151,14 +151,6 @@ const Inject = () => {
                 >
                   <TfiEmail />
                 </a>
-                <a
-                  className="social-icons"
-                  target="_blank"
-                  href="https://www.instagram.com/zeuluca/"
-                  rel="noopener noreferrer"
-                >
-                  <LuInstagram />
-                </a>
               </div>
             </div>
           </div>
