@@ -14,7 +14,7 @@ export default function App() {
         <BrowserRouter>
           <Routes>
             <Route index element={<Home />}/>
-            <Route path="/inject" element={<Inject />} />
+            <Route path="/1" element={<Inject />} />
             <Route path='/pat' element={<Pat/>} />
             <Route path="/riasco" element={<Riasco />} />
             <Route path="/winter" element={<Winter />} />
