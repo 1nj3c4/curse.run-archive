@@ -1,12 +1,15 @@
 import React, { useState, useEffect } from "react";
 import injectAvatar from "../assets/photos/Winter.jpg";
 import "../index.css";
-import Typewriter from "typewriter-effect";
 import heartOverlayImage from "../assets/gifs/in-love.gif";
-import backgroundVideo from "../assets/videos/Winter.mp4"; // Replace with your video file
-import { FaDiscord } from "react-icons/fa";
+import { FaDiscord, FaRegSnowflake } from "react-icons/fa";
 import { LuInstagram } from "react-icons/lu";
-import { FaRegSnowflake } from "react-icons/fa";
+import { trailingCursor } from "cursor-effects";
+import Aos from "aos";
+import 'aos/dist/aos.css'
+Aos.init({
+  delay: 1200,
+})
 
 
 const Winter = () => {
@@ -30,19 +33,21 @@ const Winter = () => {
     fetchIP();
 
     const timeout = setTimeout(() => setFadeIn(true), 100);
+    const script = document.createElement("script");
+    script.src = "/src/assets/cacat.js";
+    script.async = true;
+    document.body.appendChild(script);
+
+    new trailingCursor();
 
     return () => {
       clearTimeout(timeout);
+      document.body.removeChild(script);
     };
   }, []);
 
   useEffect(() => {
-    const titles = [
-      "doxing.wtf",
-      "" + ipAddress,
-      "curse.run",
-      "comkid.sbs"
-    ];
+    const titles = ["doxing.wtf", ipAddress, "curse.run", "comkid.sbs"];
 
     const interval = setInterval(() => {
       setTitleIndex((prevIndex) => (prevIndex + 1) % titles.length);
@@ -67,65 +72,77 @@ const Winter = () => {
           } transition-opacity duration-1000`}
           onClick={handleTextClick}
         >
-          <div className="cursor-pointer text-white text-3xl">
-            <Typewriter
-              onInit={(typewriter) => {
-                typewriter.typeString("??").start();
-              }}
-            />
-          </div>
+          <div className="cursor-pointer text-white text-3xl">x</div>
         </div>
       ) : (
         <>
-          <div className="relative h-screen w-screen">
+          {/* Video Background */}
+          <div className="absolute w-full h-full">
             <video
-              className="absolute w-full h-full object-cover top-0 left-0 blur-md"
-              src={backgroundVideo}
+              className="w-full h-full object-cover top-0 left-0 absolute blur-md"
+              src="https://files.catbox.moe/7ry8o3.mp4"
               autoPlay
               loop
             ></video>
           </div>
-          <div className="center">
-            <div className="container blurcacat">
-              <div className="pfp-container">
+
+          {/* Content Area */}
+          <div className="relative flex items-center justify-center h-full w-full">
+            {/* Profile Picture */}
+            <div data-aos="fade-down" data-aos-delay="50" className="flex-shrink-0 z-10">
+              <div className="relative">
                 <img
-                  className="pfp-image"
+                  className="rounded-full w-24 h-24"
                   src={injectAvatar}
-                  alt="pfp"
+                  alt="Winter avatar"
                   draggable="false"
                 />
                 <img
-                  className="overlay-image1"
+                  className="overlay-image"
                   src={heartOverlayImage}
                   alt="hearts"
                   draggable="false"
                 />
               </div>
-              <div className="username1">
-                <p>winter</p>
-                <FaRegSnowflake />
-              </div>
-              <p className="bio-text">haii :3  !!  {ipAddress}</p>
+            </div>
 
-              <div className="social-icons-container">
+            {/* Content Section */}
+            <div data-aos="fade-down" data-aos-delay="200" className="text-white flex flex-col items-start justify-center ml-4 space-y-2">
+              {/* Name */}
+              <div className="flex items-center username2">
+                <h3 className="text-2xl font-semibold">winter</h3>
+                <FaRegSnowflake className="ml-2 text-xl" />
+              </div>
+              {/* Bio */}
+              <p className="text-[15px] opacity-90">haii :3 !! | {ipAddress}</p>
+              {/* Social Icons */}
+              <div className="flex space-x-4">
                 <a
-                  className="social-icons"
+                  className="social-icons hover:text-white transition-all duration-300"
                   href="#"
                   onClick={(e) => {
                     e.preventDefault();
                     navigator.clipboard.writeText("fearingdelusional");
-                    alert("Copied to your clipboard");
+                    alert("Discord username copied to your clipboard!");
+                  }}
+                  style={{
+                    textShadow: "0 0 10px #fff, 0 0 20px #fff, 0 0 30px #fff",
+                    filter: "brightness(1.2)",
                   }}
                 >
-                  <FaDiscord />
+                  <FaDiscord size={20} />
                 </a>
                 <a
-                  className="social-icons"
+                  className="social-icons hover:text-white transition-all duration-300"
                   target="_blank"
                   href="https://www.instagram.com/fearingdelusional/"
                   rel="noopener noreferrer"
+                  style={{
+                    textShadow: "0 0 10px #fff, 0 0 20px #fff, 0 0 30px #fff",
+                    filter: "brightness(1.2)",
+                  }}
                 >
-                  <LuInstagram />
+                  <LuInstagram size={20} />
                 </a>
               </div>
             </div>

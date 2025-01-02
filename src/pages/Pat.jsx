@@ -1,15 +1,17 @@
 import React, { useState, useEffect } from "react";
 import injectAvatar from "../assets/photos/pat.png";
-import "../index.css";
-import Typewriter from "typewriter-effect";
-import { FaTelegram } from "react-icons/fa";
 import heartOverlayImage from "../assets/gifs/angry.gif";
-import backgroundVideo from "../assets/videos/pat.mp4"; // Replace with your video file
+import { FaTelegram, FaSpotify } from "react-icons/fa";
 import { TfiEmail } from "react-icons/tfi";
-import { FaSpotify } from "react-icons/fa";
 import { LuInstagram } from "react-icons/lu";
 import { GiCurvyKnife } from "react-icons/gi";
-
+import Typewriter from "typewriter-effect";
+import "../index.css";
+import Aos from "aos";
+import 'aos/dist/aos.css'
+Aos.init({
+  delay: 1200,
+})
 
 const Pat = () => {
   const [fadeIn, setFadeIn] = useState(false);
@@ -33,18 +35,11 @@ const Pat = () => {
 
     const timeout = setTimeout(() => setFadeIn(true), 100);
 
-    return () => {
-      clearTimeout(timeout);
-    };
+    return () => clearTimeout(timeout);
   }, []);
 
   useEffect(() => {
-    const titles = [
-      "doxing.wtf",
-      "" + ipAddress,
-      "curse.run",
-      "comkid.sbs"
-    ];
+    const titles = ["doxing.wtf", ipAddress, "curse.run", "comkid.sbs"];
 
     const interval = setInterval(() => {
       setTitleIndex((prevIndex) => (prevIndex + 1) % titles.length);
@@ -79,47 +74,53 @@ const Pat = () => {
         </div>
       ) : (
         <>
-          <div className="relative h-screen w-screen">
+          {/* Video Background */}
+          <div className="absolute w-full h-full">
             <video
-              className="absolute w-full h-full object-cover top-0 left-0 blur-md"
-              src={backgroundVideo}
+              className="w-full h-full object-cover top-0 left-0 absolute blur-md"
+              src="https://files.catbox.moe/23jceq.mp4"
               autoPlay
               loop
             ></video>
           </div>
-          <div className="center">
-            <div className="container blurcacat">
-              <div className="pfp-container">
+
+          {/* Content Area */}
+          <div data-aos="fade-down" data-aos-delay="50" className="relative flex items-center justify-center h-full w-full">
+            <div className="flex-shrink-0 z-10">
+              <div className="relative">
                 <img
-                  className="pfp-image"
+                  className="rounded-full w-24 h-24"
                   src={injectAvatar}
                   alt="pfp"
                   draggable="false"
                 />
                 <img
-                  className="overlay-image1"
+                  className="absolute inset-0 w-24 h-24 object-cover"
                   src={heartOverlayImage}
                   alt="hearts"
                   draggable="false"
                 />
               </div>
-              <div className="username1">
-                <p>pat</p>
-                <GiCurvyKnife />
-              </div>
-              <p className="bio-text">{ipAddress} 😋 sounds familiar?</p>
+            </div>
 
-              <div className="social-icons-container">
+            {/* Content Section */}
+            <div data-aos="fade-down" data-aos-delay="200" className="text-white flex flex-col items-start justify-center ml-4 space-y-2">
+              <div className="flex items-center username1">
+                <h3 className="text-2xl font-semibold">pat</h3>
+                <GiCurvyKnife className="ml-2 text-xl" />
+              </div>
+              <p className="text-[15px] opacity-90">{ipAddress} 😋 sounds familiar?</p>
+              <div className="flex space-x-4">
                 <a
-                  className="social-icons"
+                  className="social-icons hover:text-white transition-all duration-300"
                   target="_blank"
                   href="https://t.me/sidescam"
                   rel="noopener noreferrer"
                 >
-                  <FaTelegram />
+                  <FaTelegram size={20} />
                 </a>
                 <a
-                  className="social-icons"
+                  className="social-icons hover:text-white transition-all duration-300"
                   href="#"
                   onClick={(e) => {
                     e.preventDefault();
@@ -127,23 +128,23 @@ const Pat = () => {
                     alert("Copied to your clipboard");
                   }}
                 >
-                  <TfiEmail />
+                  <TfiEmail size={20} />
                 </a>
                 <a
-                  className="social-icons"
+                  className="social-icons hover:text-white transition-all duration-300"
                   target="_blank"
                   href="https://open.spotify.com/user/9qd1xfmj467q2di8jd67hqjtm?si=ebf9957b0051494d"
                   rel="noopener noreferrer"
                 >
-                  <FaSpotify />
+                  <FaSpotify size={20} />
                 </a>
                 <a
-                  className="social-icons"
+                  className="social-icons hover:text-white transition-all duration-300"
                   target="_blank"
                   href="https://www.instagram.com/ratuscaaaa/"
                   rel="noopener noreferrer"
                 >
-                  <LuInstagram />
+                  <LuInstagram size={20} />
                 </a>
               </div>
             </div>

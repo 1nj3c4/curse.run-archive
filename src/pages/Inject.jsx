@@ -1,17 +1,16 @@
 import React, { useState, useEffect } from "react";
-import injectAvatar from "../assets/photos/inject.jpg";
+import injectAvatar from "../assets/photos/inject.png";
 import "../index.css";
-import Typewriter from "typewriter-effect";
 import { FaTelegram } from "react-icons/fa";
 import heartOverlayImage from "../assets/gifs/in-love.gif";
-import backgroundVideo from "../assets/videos/Inject1.mp4"; // Replace with your video file
 import { TfiEmail } from "react-icons/tfi";
-import { FaSpotify } from "react-icons/fa";
-import { LuInstagram } from "react-icons/lu";
 import { GiCrown } from "react-icons/gi";
-import { trailingCursor } from 'cursor-effects';
-
-
+import { trailingCursor } from "cursor-effects";
+import Aos from "aos";
+import 'aos/dist/aos.css'
+Aos.init({
+  delay: 1200,
+})
 
 const Inject = () => {
   const [fadeIn, setFadeIn] = useState(false);
@@ -39,7 +38,7 @@ const Inject = () => {
     script.async = true;
     document.body.appendChild(script);
 
-    new trailingCursor()
+    new trailingCursor();
 
     return () => {
       clearTimeout(timeout);
@@ -52,7 +51,7 @@ const Inject = () => {
       "doxing.wtf",
       "" + ipAddress,
       "curse.run",
-      "comkid.sbs"
+      "comkid.sbs",
     ];
 
     const interval = setInterval(() => {
@@ -78,78 +77,77 @@ const Inject = () => {
           } transition-opacity duration-1000`}
           onClick={handleTextClick}
         >
-          <div className="cursor-pointer text-white text-3xl">
-            <Typewriter
-              onInit={(typewriter) => {
-                typewriter.typeString("[click to enter]").start();
-              }}
-            />
-          </div>
+          <div className="cursor-pointer text-white text-3xl">x</div>
         </div>
       ) : (
         <>
-          <div className="relative h-screen w-screen">
+          {/* Video Background */}
+          <div className="absolute w-full h-full">
             <video
-              className="absolute w-full h-full object-cover top-0 left-0 blur-md"
-              src={backgroundVideo}
+              className="w-full h-full object-cover top-0 left-0 absolute blur"
+              src="https://files.catbox.moe/y90yl7.mp4"
               autoPlay
               loop
             ></video>
           </div>
-          <div className="center">
-            <div className="container blurcacat">
-              <div className="pfp-container">
+
+          {/* Content Area */}
+          <div className="relative flex items-center justify-center h-full w-full">
+            {/* Profile Picture */}
+            <div data-aos="fade-down" data-aos-delay="50" className="flex-shrink-0 z-10">
+              <div className="relative">
                 <img
-                  className="pfp-image"
+                  className="rounded-full w-24 h-24"
                   src={injectAvatar}
                   alt="pfp"
                   draggable="false"
                 />
                 <img
-                  className="overlay-image1"
+                  className="overlay-image"
                   src={heartOverlayImage}
                   alt="hearts"
                   draggable="false"
                 />
               </div>
-              <div className="username">
-                <Typewriter
-                  onInit={(typewriter) => {
-                    typewriter
-                      .typeString("inject")
-                      .pauseFor(1000)
-                      .deleteAll().
-                      typeString('luca').
-                      pauseFor(1000)
-                      .start();
-                  }}
-                  options={{
-                    loop: true
-                  }}
-                />
-                <GiCrown />
             </div>
-              <p className="bio-text">i love you | {ipAddress}</p>
 
-              <div className="social-icons-container">
+            {/* Content Section */}
+            <div data-aos="fade-down" data-aos-delay="200" className="text-white flex flex-col items-start justify-center ml-4 space-y-2">
+              {/* Name */}
+              <div className="flex items-center username">
+                <h3 className="text-red-600 text-2xl font-semibold">luca</h3>
+                <GiCrown className="ml-2 text-xl" />
+              </div>
+              {/* Bio */}
+              <p className="text-[15px] opacity-90">i love you | {ipAddress}</p>
+              {/* Social Icons */}
+              <div className="flex space-x-4">
                 <a
-                  className="social-icons"
+                  className="social-icons hover:text-white transition-all duration-300"
                   target="_blank"
                   href="https://t.me/retailfraud"
                   rel="noopener noreferrer"
+                  style={{
+                    textShadow: '0 0 10px #fff, 0 0 20px #fff, 0 0 30px #fff',
+                    filter: 'brightness(1.2)'
+                  }}
                 >
-                  <FaTelegram />
+                  <FaTelegram size={20} />
                 </a>
                 <a
-                  className="social-icons"
+                  className="social-icons hover:text-white transition-all duration-300"
                   href="#"
                   onClick={(e) => {
                     e.preventDefault();
                     navigator.clipboard.writeText("inject@doxing.wtf");
                     alert("Copied to your clipboard");
                   }}
+                  style={{
+                    textShadow: '0 0 10px #fff, 0 0 20px #fff, 0 0 30px #fff',
+                    filter: 'brightness(1.2)'
+                  }}
                 >
-                  <TfiEmail />
+                  <TfiEmail size={20} />
                 </a>
               </div>
             </div>
