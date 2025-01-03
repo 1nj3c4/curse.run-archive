@@ -78,7 +78,7 @@ const Pat = () => {
           <div className="absolute w-full h-full">
             <video
               className="w-full h-full object-cover top-0 left-0 absolute blur-md"
-              src="https://files.catbox.moe/23jceq.mp4"
+              src="https://files.catbox.moe/z3xao9.mp4"
               autoPlay
               loop
             ></video>

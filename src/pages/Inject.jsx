@@ -1,5 +1,4 @@
 import React, { useState, useEffect, useRef } from "react";
-import { Helmet } from 'react-helmet-async';
 import injectAvatar from "../assets/photos/inject.png";
 import "../index.css";
 import { BiVolumeMute, BiVolumeFull } from "react-icons/bi";
@@ -82,14 +81,6 @@ const Inject = () => {
 
   return (
     <>
-      <Helmet>
-        <meta property="og:title" content="inject" />
-        <meta property="og:description" content="x" />
-        <meta property="og:image" content="../assets/photos/inject.png" />
-        <meta property="og:url" content="https://doxing.wtf/inject" />
-        <meta property="og:type" content="website" />
-        <meta name="theme-color" content="#000000" />
-      </Helmet>
 
       <div className="h-screen w-screen bg-black flex items-center justify-center relative">
         {visible ? (
