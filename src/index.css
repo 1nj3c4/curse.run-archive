@@ -151,6 +151,22 @@ a {
   gap: 2px;
 }
 
+.username3 {
+  animation: up 2s;
+  font-size: 37px;
+  margin-top: 10px;
+  font-weight: 700;
+  font-family: "Poppins", sans-serif;
+  color: #980065;
+  font-weight: bold;
+  text-shadow: 0 0 0.40em #6d0064;
+  background-image: url('./assets/gifs/pink.gif');
+  background-size: cover;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+}
 
 .social-icons {
   font-size: 28px;

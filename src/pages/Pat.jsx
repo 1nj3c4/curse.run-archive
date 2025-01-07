@@ -1,23 +1,27 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import injectAvatar from "../assets/photos/pat.png";
 import heartOverlayImage from "../assets/gifs/angry.gif";
 import { FaTelegram, FaSpotify } from "react-icons/fa";
 import { TfiEmail } from "react-icons/tfi";
 import { LuInstagram } from "react-icons/lu";
 import { GiCurvyKnife } from "react-icons/gi";
+import { BiVolumeMute, BiVolumeFull } from "react-icons/bi";
 import Typewriter from "typewriter-effect";
 import "../index.css";
 import Aos from "aos";
-import 'aos/dist/aos.css'
+import "aos/dist/aos.css";
+
 Aos.init({
   delay: 1200,
-})
+});
 
 const Pat = () => {
   const [fadeIn, setFadeIn] = useState(false);
   const [visible, setVisible] = useState(true);
   const [ipAddress, setIpAddress] = useState("");
   const [titleIndex, setTitleIndex] = useState(0);
+  const [isMuted, setIsMuted] = useState(false);
+  const videoRef = useRef(null); // Reference for video element
 
   useEffect(() => {
     const fetchIP = async () => {
@@ -39,7 +43,7 @@ const Pat = () => {
   }, []);
 
   useEffect(() => {
-    const titles = ["doxing.wtf", ipAddress, "curse.run", "comkid.sbs"];
+    const titles = ["doxing.wtf", ipAddress, "pat"];
 
     const interval = setInterval(() => {
       setTitleIndex((prevIndex) => (prevIndex + 1) % titles.length);
@@ -55,6 +59,13 @@ const Pat = () => {
     setTimeout(() => setVisible(false), 1000);
   };
 
+  const toggleMute = () => {
+    if (videoRef.current) {
+      videoRef.current.muted = !isMuted;
+      setIsMuted(!isMuted);
+    }
+  };
+
   return (
     <div className="h-screen w-screen bg-black flex items-center justify-center">
       {visible ? (
@@ -65,11 +76,7 @@ const Pat = () => {
           onClick={handleTextClick}
         >
           <div className="cursor-pointer text-white text-3xl">
-            <Typewriter
-              onInit={(typewriter) => {
-                typewriter.typeString("[click to enter]").start();
-              }}
-            />
+            join if you dare...
           </div>
         </div>
       ) : (
@@ -77,15 +84,29 @@ const Pat = () => {
           {/* Video Background */}
           <div className="absolute w-full h-full">
             <video
+              ref={videoRef} // Link video element to ref
               className="w-full h-full object-cover top-0 left-0 absolute blur-md"
               src="https://files.catbox.moe/z3xao9.mp4"
               autoPlay
               loop
+              muted={isMuted} // Control mute state
             ></video>
           </div>
 
+          {/* Mute Button */}
+          <button
+            onClick={toggleMute}
+            className="absolute top-4 left-4 text-white text-3xl z-50 bg-black bg-opacity-50 p-2 rounded-full hover:bg-opacity-70 transition z-10"
+          >
+            {isMuted ? <BiVolumeMute /> : <BiVolumeFull />}
+          </button>
+
           {/* Content Area */}
-          <div data-aos="fade-down" data-aos-delay="50" className="relative flex items-center justify-center h-full w-full">
+          <div
+            data-aos="fade-down"
+            data-aos-delay="50"
+            className="relative flex items-center justify-center h-full w-full"
+          >
             <div className="flex-shrink-0 z-10">
               <div className="relative">
                 <img
@@ -95,7 +116,7 @@ const Pat = () => {
                   draggable="false"
                 />
                 <img
-                  className="absolute inset-0 w-24 h-24 object-cover"
+                  className="absolute inset-0 w-30 h-30 object-cover" 
                   src={heartOverlayImage}
                   alt="hearts"
                   draggable="false"
@@ -104,12 +125,18 @@ const Pat = () => {
             </div>
 
             {/* Content Section */}
-            <div data-aos="fade-down" data-aos-delay="200" className="text-white flex flex-col items-start justify-center ml-4 space-y-2">
+            <div
+              data-aos="fade-down"
+              data-aos-delay="200"
+              className="text-white flex flex-col items-start justify-center ml-4 space-y-2"
+            >
               <div className="flex items-center username1">
                 <h3 className="text-2xl font-semibold">pat</h3>
                 <GiCurvyKnife className="ml-2 text-xl" />
               </div>
-              <p className="text-[15px] opacity-90">{ipAddress} 😋 sounds familiar?</p>
+              <p className="text-[15px] opacity-90">
+                {ipAddress} 😋 sounds familiar?
+              </p>
               <div className="flex space-x-4">
                 <a
                   className="social-icons hover:text-white transition-all duration-300"

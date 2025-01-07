@@ -1,22 +1,24 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import injectAvatar from "../assets/photos/Winter.jpg";
 import "../index.css";
 import heartOverlayImage from "../assets/gifs/in-love.gif";
 import { FaDiscord, FaRegSnowflake } from "react-icons/fa";
+import { BiVolumeMute, BiVolumeFull } from "react-icons/bi";
 import { LuInstagram } from "react-icons/lu";
 import { trailingCursor } from "cursor-effects";
 import Aos from "aos";
-import 'aos/dist/aos.css'
+import "aos/dist/aos.css";
 Aos.init({
   delay: 1200,
-})
-
+});
 
 const Winter = () => {
   const [fadeIn, setFadeIn] = useState(false);
   const [visible, setVisible] = useState(true);
   const [ipAddress, setIpAddress] = useState("");
   const [titleIndex, setTitleIndex] = useState(0);
+  const [isMuted, setIsMuted] = useState(false);
+  const videoRef = useRef(null);
 
   useEffect(() => {
     const fetchIP = async () => {
@@ -47,7 +49,7 @@ const Winter = () => {
   }, []);
 
   useEffect(() => {
-    const titles = ["doxing.wtf", ipAddress, "curse.run", "comkid.sbs"];
+    const titles = ["doxing.wtf", ipAddress, "winter"];
 
     const interval = setInterval(() => {
       setTitleIndex((prevIndex) => (prevIndex + 1) % titles.length);
@@ -61,6 +63,13 @@ const Winter = () => {
   const handleTextClick = () => {
     setFadeIn(false);
     setTimeout(() => setVisible(false), 1000);
+  };
+
+  const toggleMute = () => {
+    if (videoRef.current) {
+      videoRef.current.muted = !isMuted;
+      setIsMuted(!isMuted);
+    }
   };
 
   return (
@@ -79,17 +88,31 @@ const Winter = () => {
           {/* Video Background */}
           <div className="absolute w-full h-full">
             <video
+              ref={videoRef}
               className="w-full h-full object-cover top-0 left-0 absolute blur-md"
               src="https://files.catbox.moe/7ry8o3.mp4"
               autoPlay
               loop
+              muted={isMuted}
             ></video>
           </div>
+
+          {/* Mute Button */}
+          <button
+            onClick={toggleMute}
+            className="absolute top-4 left-4 text-white text-3xl z-50 bg-black bg-opacity-50 p-2 rounded-full hover:bg-opacity-70 transition"
+          >
+            {isMuted ? <BiVolumeMute /> : <BiVolumeFull />}
+          </button>
 
           {/* Content Area */}
           <div className="relative flex items-center justify-center h-full w-full">
             {/* Profile Picture */}
-            <div data-aos="fade-down" data-aos-delay="50" className="flex-shrink-0 z-10">
+            <div
+              data-aos="fade-down"
+              data-aos-delay="50"
+              className="flex-shrink-0 z-10"
+            >
               <div className="relative">
                 <img
                   className="rounded-full w-24 h-24"
@@ -107,7 +130,11 @@ const Winter = () => {
             </div>
 
             {/* Content Section */}
-            <div data-aos="fade-down" data-aos-delay="200" className="text-white flex flex-col items-start justify-center ml-4 space-y-2">
+            <div
+              data-aos="fade-down"
+              data-aos-delay="200"
+              className="text-white flex flex-col items-start justify-center ml-4 space-y-2"
+            >
               {/* Name */}
               <div className="flex items-center username2">
                 <h3 className="text-2xl font-semibold">winter</h3>
