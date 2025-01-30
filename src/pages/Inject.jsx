@@ -174,7 +174,7 @@ const Inject = () => {
                   <GiCrown className="ml-2 text-xl" />
                 </div>
                 {/* Bio */}
-                <p className="text-[15px] opacity-90">i love you | {ipAddress}</p>
+                <p className="text-[15px] opacity-90">maria &lt;3 | {ipAddress}</p>
                 {/* Social Icons */}
                 <div className="flex space-x-4">
                   <a
