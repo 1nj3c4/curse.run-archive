@@ -13,7 +13,7 @@ html, body {
   padding: 0;
   color: #FFFFFF;
   text-align: center;
-  overflow: hidden; /* Prevent scrolling */
+  overflow: hidden;
   height: 100%;
   background-color: #000000;
 }
@@ -232,7 +232,7 @@ a {
   justify-content: center;
 }
 
-.blurcacat {
+.blurContainer {
   background: rgba(35, 37, 36, 0.1);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);

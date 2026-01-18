@@ -36,7 +36,7 @@ const Maria = () => {
 
     const timeout = setTimeout(() => setFadeIn(true), 100);
     const script = document.createElement("script");
-    script.src = "/src/assets/cacat.js";
+    script.src = "/src/assets/js/sparkleCursor.js";
     script.async = true;
     document.body.appendChild(script);
 
@@ -49,41 +49,37 @@ const Maria = () => {
   }, []);
 
   useEffect(() => {
-    const titles = ["q6w9"]; // Text to write dynamically
-    let titleIndex = 0; // Index of the current title
-    let charIndex = 0; // Index of the current character being written/erased
-    let isErasing = false; // Tracks whether we're writing or erasing
+    const titles = ["q6w9"];
+    let titleIndex = 0;
+    let charIndex = 0;
+    let isErasing = false;
   
     const updateTitle = () => {
       const currentTitle = titles[titleIndex];
   
       if (!isErasing) {
-        // Writing phase
         charIndex++;
         if (charIndex <= currentTitle.length) {
           document.title = `+ ${currentTitle.slice(0, charIndex)} +`;
         } else {
-          // Finished writing, switch to erasing after a pause
           isErasing = true;
-          setTimeout(updateTitle, 1000); // Pause for 1 second before erasing
+          setTimeout(updateTitle, 1000);
           return;
         }
       } else {
-        // Erasing phase
         charIndex--;
         if (charIndex >= 0) {
           document.title = `+ ${currentTitle.slice(0, charIndex)} +`;
         } else {
-          // Finished erasing, move to the next title
           isErasing = false;
-          titleIndex = (titleIndex + 1) % titles.length; // Cycle to the next title
+          titleIndex = (titleIndex + 1) % titles.length;
         }
       }
     };
   
-    const interval = setInterval(updateTitle, 150); // Adjust speed for writing/erasing
+    const interval = setInterval(updateTitle, 150);
   
-    return () => clearInterval(interval); // Cleanup on unmount
+    return () => clearInterval(interval);
   }, [ipAddress]);
   
   
@@ -116,7 +112,6 @@ const Maria = () => {
           </div>
         ) : (
           <>
-            {/* Video Background */}
             <div className="absolute w-full h-full">
               <video
                 ref={videoRef}
@@ -128,7 +123,6 @@ const Maria = () => {
               ></video>
             </div>
 
-            {/* Mute Button */}
             <button
               onClick={toggleMute}
               className="absolute top-4 left-4 text-white text-3xl z-50 bg-black bg-opacity-50 p-2 rounded-full hover:bg-opacity-70 transition z-10"
@@ -136,9 +130,7 @@ const Maria = () => {
               {isMuted ? <BiVolumeMute /> : <BiVolumeFull />}
             </button>
 
-            {/* Content Area */}
             <div className="relative flex items-center justify-center h-full w-full">
-              {/* Profile Picture */}
               <div
                 data-aos="fade-down"
                 data-aos-delay="50"
@@ -151,30 +143,20 @@ const Maria = () => {
                     alt="pfp"
                     draggable="false"
                   />
-                  {/* <img
-                    className="overlay-image"
-                    src={heartOverlayImage}
-                    alt="hearts"
-                    draggable="false"
-                  /> */}
                 </div>
               </div>
 
-              {/* Content Section */}
               <div
                 data-aos="fade-down"
                 data-aos-delay="200"
                 className="text-white flex flex-col items-start justify-center ml-4 space-y-2"
               >
-                {/* Name */}
                 <div className="flex items-center username1">
                   <h3 className="text-fuschia-600 text-2xl font-semibold">maria</h3>
                   <FiHeart className="ml-2 text-xl" />
                 </div>
-                {/* Bio */}
                 
                 <p className="text-[15px] opacity-90">Лука́ &lt;3</p>
-                {/* Social Icons */}
               </div>
             </div>
           </>

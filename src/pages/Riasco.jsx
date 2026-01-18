@@ -75,7 +75,6 @@ const Riasco = () => {
         </div>
       ) : (
         <>
-          {/* Video Background */}
           <div className="absolute w-full h-full">
             <video
               ref={videoRef}
@@ -87,7 +86,6 @@ const Riasco = () => {
             ></video>
           </div>
 
-          {/* Mute Button */}
           <button
             onClick={toggleMute}
             className="absolute top-4 left-4 text-white text-3xl z-50 bg-black bg-opacity-50 p-2 rounded-full hover:bg-opacity-70 transition"
@@ -95,13 +93,11 @@ const Riasco = () => {
             {isMuted ? <BiVolumeMute /> : <BiVolumeFull />}
           </button>
 
-          {/* Content Area */}
           <div
             data-aos="fade-down"
             data-aos-delay="50"
             className="relative flex items-center justify-center h-full w-full"
-          >
-            {/* Profile Picture */}
+            >
             <div className="flex-shrink-0 z-10">
               <div className="relative">
                 <img
@@ -119,22 +115,18 @@ const Riasco = () => {
               </div>
             </div>
 
-            {/* Content Section */}
             <div
               data-aos="fade-down"
               data-aos-delay="200"
               className="text-white flex flex-col items-start justify-center ml-4 space-y-2"
-            >
-              {/* Name */}
+              >
               <div className="flex items-center username1">
                 <h3 className="text-2xl font-semibold">Riasco</h3>
                 <GiPistolGun className="ml-2 text-xl" />
               </div>
-              {/* Bio */}
               <p className="text-[15px] opacity-90">
                 bossu | {ipAddress}
               </p>
-              {/* Social Icons */}
               <div className="flex space-x-4">
                 <a
                   className="social-icons hover:text-white transition-all duration-300"

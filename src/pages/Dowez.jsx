@@ -4,7 +4,7 @@ import "../index.css";
 import Typewriter from "typewriter-effect";
 import { FaTelegram } from "react-icons/fa";
 import heartOverlayImage from "../assets/in-love.gif";
-import backgroundMusic from "../assets/song.mp3"; // Your audio file here
+import backgroundMusic from "../assets/song.mp3";
 import { TfiEmail } from "react-icons/tfi";
 import { GiCrown } from "react-icons/gi";
 import { trailingCursor } from 'cursor-effects';
@@ -34,7 +34,7 @@ const Dowez = () => {
 
     const timeout = setTimeout(() => setFadeIn(true), 100);
     const script = document.createElement("script");
-    script.src = "/src/assets/cacat.js";
+    script.src = "/src/assets/js/sparkleCursor.js";
     script.async = true;
     document.body.appendChild(script);
 
@@ -93,7 +93,7 @@ const Dowez = () => {
         </div>
       ) : (
         <div className="center">
-          <div className="container blurcacat">
+          <div className="container blurContainer">
             <div className="pfp-container">
               <img
                 className="pfp-image"

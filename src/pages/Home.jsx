@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import "../index.css"; // Import the CSS for animation
+import "../index.css";
 import Aos from "aos";
 import 'aos/dist/aos.css'
 Aos.init({

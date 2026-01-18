@@ -21,7 +21,7 @@ const Pat = () => {
   const [ipAddress, setIpAddress] = useState("");
   const [titleIndex, setTitleIndex] = useState(0);
   const [isMuted, setIsMuted] = useState(false);
-  const videoRef = useRef(null); // Reference for video element
+  const videoRef = useRef(null);
 
   useEffect(() => {
     const fetchIP = async () => {
@@ -81,19 +81,17 @@ const Pat = () => {
         </div>
       ) : (
         <>
-          {/* Video Background */}
           <div className="absolute w-full h-full">
             <video
-              ref={videoRef} // Link video element to ref
+              ref={videoRef}
               className="w-full h-full object-cover top-0 left-0 absolute blur-md"
               src="https://files.catbox.moe/z3xao9.mp4"
               autoPlay
               loop
-              muted={isMuted} // Control mute state
+              muted={isMuted}
             ></video>
           </div>
 
-          {/* Mute Button */}
           <button
             onClick={toggleMute}
             className="absolute top-4 left-4 text-white text-3xl z-50 bg-black bg-opacity-50 p-2 rounded-full hover:bg-opacity-70 transition z-10"
@@ -101,7 +99,6 @@ const Pat = () => {
             {isMuted ? <BiVolumeMute /> : <BiVolumeFull />}
           </button>
 
-          {/* Content Area */}
           <div
             data-aos="fade-down"
             data-aos-delay="50"
@@ -124,7 +121,6 @@ const Pat = () => {
               </div>
             </div>
 
-            {/* Content Section */}
             <div
               data-aos="fade-down"
               data-aos-delay="200"

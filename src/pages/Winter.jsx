@@ -36,7 +36,7 @@ const Winter = () => {
 
     const timeout = setTimeout(() => setFadeIn(true), 100);
     const script = document.createElement("script");
-    script.src = "/src/assets/cacat.js";
+    script.src = "/src/assets/js/sparkleCursor.js";
     script.async = true;
     document.body.appendChild(script);
 
@@ -85,7 +85,6 @@ const Winter = () => {
         </div>
       ) : (
         <>
-          {/* Video Background */}
           <div className="absolute w-full h-full">
             <video
               ref={videoRef}
@@ -97,7 +96,6 @@ const Winter = () => {
             ></video>
           </div>
 
-          {/* Mute Button */}
           <button
             onClick={toggleMute}
             className="absolute top-4 left-4 text-white text-3xl z-50 bg-black bg-opacity-50 p-2 rounded-full hover:bg-opacity-70 transition"
@@ -105,9 +103,7 @@ const Winter = () => {
             {isMuted ? <BiVolumeMute /> : <BiVolumeFull />}
           </button>
 
-          {/* Content Area */}
           <div className="relative flex items-center justify-center h-full w-full">
-            {/* Profile Picture */}
             <div
               data-aos="fade-down"
               data-aos-delay="50"
@@ -129,21 +125,17 @@ const Winter = () => {
               </div>
             </div>
 
-            {/* Content Section */}
             <div
               data-aos="fade-down"
               data-aos-delay="200"
               className="text-white flex flex-col items-start justify-center ml-4 space-y-2"
-            >
-              {/* Name */}
-              <div className="flex items-center username2">
-                <h3 className="text-2xl font-semibold">winter</h3>
-                <FaRegSnowflake className="ml-2 text-xl" />
-              </div>
-              {/* Bio */}
-              <p className="text-[15px] opacity-90">haii :3 !! | {ipAddress}</p>
-              {/* Social Icons */}
-              <div className="flex space-x-4">
+              >
+                <div className="flex items-center username2">
+                  <h3 className="text-2xl font-semibold">winter</h3>
+                  <FaRegSnowflake className="ml-2 text-xl" />
+                </div>
+                <p className="text-[15px] opacity-90">haii :3 !! | {ipAddress}</p>
+                <div className="flex space-x-4">
                 <a
                   className="social-icons hover:text-white transition-all duration-300"
                   href="#"
